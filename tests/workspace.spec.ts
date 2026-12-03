@@ -65,6 +65,10 @@ test("renders the WebGL workspace and loads a local raster with provenance", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole("heading", { name: "Offline imagery" })).toBeVisible();
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  await page.getByRole("button", { name: "Clear scene" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Scene cleared." })).toBeVisible();
+  await expect(page.getByText("No imagery loaded", { exact: false })).toBeVisible();
+  await expect(page.getByText("Synthetic test raster")).toHaveCount(0);
   expect(errors).toEqual([]);
   expect(externalRequests).toEqual([]);
 });

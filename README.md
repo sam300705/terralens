@@ -2,6 +2,17 @@
 
 TerraLens is an Earth observation and geospatial intelligence portfolio project. The current workspace is an engineering scaffold for UX research and Figma prototyping. It opens on a coordinate grid and displays a satellite scene when an export is loaded.
 
+## Foundation in progress
+
+The current phase establishes the map workspace, provider boundaries and provisional design tokens. The comparison, history, SAR and flood-review phases have explicit acceptance criteria.
+
+- [Architecture and delivery phases](docs/architecture.md)
+- [UX structure and Figma design foundation](docs/ux-and-design.md)
+
+![TerraLens foundation with coordinate grid and offline imagery inspector](docs/screenshots/workspace-desktop.png)
+
+The screenshot shows the initial workspace before a scene is loaded. [View the mobile layout](docs/screenshots/workspace-mobile.png).
+
 ## Development
 
 Use Node.js 22.12 or newer.
@@ -28,11 +39,11 @@ Run the local app and select a genuine, north-up satellite export in PNG, JPEG o
 | `source` | Sensor or collection and scene identifier |
 | `attribution` | Provider credit for the export |
 
-The image and manifest stay in browser memory. The app displays the supplied provenance. Verify the provenance when preparing the demonstration. Clear the page to unload the scene. Keep the production build and approved exports on the demo machine to run without internet access.
+The image and manifest stay in browser memory. The app displays the supplied provenance. Verify the provenance when preparing the demonstration. Choose **Clear scene** to unload the raster and its provenance. Keep the production build and approved exports on the demo machine to run without internet access.
 
 ## Architecture
 
-- `src/app` composes the React workspace. MapLibre owns the map and raster sources. deck.gl renders vector overlays. Turf builds the initial coordinate grid.
+- `src/app` composes the React workspace and defines the semantic theme. `src/features/workspace` owns the MapLibre view and the offline scene inspector. deck.gl renders vector overlays. Turf builds the initial coordinate grid.
 - `src/geo` defines imagery and vector provider contracts. The browser file adapter is the default imagery path. CARTO is optional and currently unavailable under the Cloud proxy policy. A future CARTO adapter can implement `VectorProvider` and return GeoJSON to the same overlay renderer.
 - `server/sentinel.ts` owns the Copernicus Data Space Sentinel Hub token exchange and bounded Sentinel-2 L2A true-color render. `api/sentinel.ts` exposes a credential-gated server-to-server Vercel Function. The map’s offline import works independently of this endpoint.
 - `src/components/ui` holds the local shadcn/ui component source and Tailwind theme hooks. The current tokens and the vendored [Icons8 Flat Color image icon](https://github.com/icons8/flat-color-icons) are provisional. Motion respects the user's reduced-motion setting.

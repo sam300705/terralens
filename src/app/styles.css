@@ -4,6 +4,11 @@
   color-scheme: dark;
   --background: #101515;
   --foreground: #f0f4f1;
+  --surface: #192222;
+  --map-surface: #141d20;
+  --muted: #b5c5bf;
+  --line: #354440;
+  --error-text: #ffb6bf;
   --primary: #d6eddf;
   --primary-foreground: #122018;
   --ring: #a8d6bb;
@@ -12,12 +17,17 @@
   --accent-foreground: #f0f4f1;
   --secondary: #293236;
   --secondary-foreground: #f0f4f1;
-  --input: #536064;
+  --input: #697a7a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-map-surface: var(--map-surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-error-text: var(--error-text);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
@@ -27,4 +37,11 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-input: var(--input);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
 }
