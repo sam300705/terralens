@@ -1,0 +1,50 @@
+# TerraLens
+
+TerraLens is an Earth observation and geospatial intelligence portfolio project. The current workspace is an engineering scaffold for UX research and Figma prototyping. It opens on a coordinate grid and displays a satellite scene when an export is loaded.
+
+## Development
+
+Use Node.js 22.12 or newer.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npx playwright install chromium
+npm test
+```
+
+Playwright serves the production build on port 4173. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing Chromium binary. For example, on the Codex Cloud machine use `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`.
+
+## Offline demonstration
+
+Run the local app and select a genuine, north-up satellite export in PNG, JPEG or WebP format. The raster must be projected in EPSG:3857. Select a matching JSON manifest beside it. Use the true acquisition timestamp, source and required attribution from the export. Export mosaics with a verified single acquisition timestamp for this initial workflow.
+
+| Manifest field | Value |
+| --- | --- |
+| `crs` | `EPSG:3857` |
+| `bounds` | Four WGS84 degrees in west, south, east, north order for the raster edges. Use bounds within ±85° latitude that do not cross the antimeridian. |
+| `acquiredAt` | ISO 8601 acquisition timestamp |
+| `source` | Sensor or collection and scene identifier |
+| `attribution` | Provider credit for the export |
+
+The image and manifest stay in browser memory. The app displays the supplied provenance. Verify the provenance when preparing the demonstration. Clear the page to unload the scene. Keep the production build and approved exports on the demo machine to run without internet access.
+
+## Architecture
+
+- `src/app` composes the React workspace. MapLibre owns the map and raster sources. deck.gl renders vector overlays. Turf builds the initial coordinate grid.
+- `src/geo` defines imagery and vector provider contracts. The browser file adapter is the default imagery path. CARTO is optional and currently unavailable under the Cloud proxy policy. A future CARTO adapter can implement `VectorProvider` and return GeoJSON to the same overlay renderer.
+- `server/sentinel.ts` owns the Copernicus Data Space Sentinel Hub token exchange and bounded Sentinel-2 L2A true-color render. `api/sentinel.ts` exposes a credential-gated server-to-server Vercel Function. The map’s offline import works independently of this endpoint.
+- `src/components/ui` holds the local shadcn/ui component source and Tailwind theme hooks. The current tokens and the vendored [Icons8 Flat Color image icon](https://github.com/icons8/flat-color-icons) are provisional. Motion respects the user's reduced-motion setting.
+
+## Vercel and live imagery
+
+The Vercel project configuration uses the Vite preset. For the protected server endpoint, configure `SENTINEL_CLIENT_ID`, `SENTINEL_CLIENT_SECRET` and a generated `IMAGERY_API_TOKEN` as server-only environment variables. See `.env.example` for names. Keep the route token with trusted server callers.
+
+The endpoint accepts `POST /api/sentinel` with an Authorization bearer token and JSON keys `bbox`, `from` and `to`. It returns the Process API PNG for the requested interval. A Process API render can composite observations from that interval. Establish acquisition provenance from catalog or export metadata before presenting an image as an individual scene.
+
+Vite serves the frontend for local work. Run the Function in a Vercel-compatible server environment for live integration. The Cloud proxy currently blocks Sentinel Hub and its identity service. Browser tests use a clearly labeled synthetic fixture solely to verify the raster import and rendering path. The app ships without a demo scene or analytical results.
+
+## Figma handoff
+
+Use Figma to validate user workflows and establish typography, color, density and interaction states before styling product screens. Keep visual tokens in `src/app/styles.css` and component primitives under `src/components/ui`. Keep map rendering, data provenance and provider contracts independent of those decisions.
