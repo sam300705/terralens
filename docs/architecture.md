@@ -40,4 +40,4 @@ Keep clients on same-origin endpoints for live workflows. The existing bearer-pr
 | 4. Flood review | Import or retrieve event-specific evidence from a verified source, with overlay and impact context | Show observation date and coverage, source and method, and separate unknown areas from mapped areas. Present exposure metrics only when traceable input and methodology support them. |
 | 5. Release | Research findings, Figma-to-code system, usability and accessibility review, and Vercel deployment | Verify the production service paths and offline demo, publish screenshots, and document provenance, controls and known limits. |
 
-Phase 1 is the scope of the current workspace. The later phases describe intended capabilities.
+Phase 1 is complete. Phase 2 now includes chronological local history and synchronized comparison for imported scenes. Live discovery and swipe remain planned, along with the SAR and flood workflows.

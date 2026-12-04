@@ -6,7 +6,15 @@ import { graticule } from "@/geo/graticule";
 import type { ImageryScene } from "@/geo/providers";
 import "maplibre-gl/dist/maplibre-gl.css";
 
-export function WorkspaceMap({ scene }: { scene: ImageryScene | null }) {
+type Props = {
+  scene: ImageryScene | null;
+  label?: string;
+  testId?: string;
+  fitScene?: boolean;
+  onMapChange: (map: Map | null) => void;
+};
+
+export function WorkspaceMap({ scene, label = "Map workspace", testId = "map", fitScene = true, onMapChange }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<Map | null>(null);
   const [mapError, setMapError] = useState(false);
@@ -41,9 +49,13 @@ export function WorkspaceMap({ scene }: { scene: ImageryScene | null }) {
         })],
       }));
       setMap(instance);
+      onMapChange(instance);
     });
-    return () => instance.remove();
-  }, []);
+    return () => {
+      onMapChange(null);
+      instance.remove();
+    };
+  }, [onMapChange]);
 
   useEffect(() => {
     if (!map || !scene) return;
@@ -55,19 +67,24 @@ export function WorkspaceMap({ scene }: { scene: ImageryScene | null }) {
       coordinates: [[west, north], [east, north], [east, south], [west, south]],
     });
     map.addLayer({ id: "scene", source: "scene", type: "raster", paint: { "raster-fade-duration": 0 } });
-    map.fitBounds([[west, south], [east, north]], { padding: 36, duration: 0 });
+    if (fitScene) map.fitBounds([[west, south], [east, north]], { padding: 36, duration: 0 });
     return () => {
       if (map.getLayer("scene")) map.removeLayer("scene");
       if (map.getSource("scene")) map.removeSource("scene");
       URL.revokeObjectURL(url);
     };
-  }, [map, scene]);
+  }, [map, scene, fitScene]);
 
   return (
-    <section className="relative isolate min-h-96 flex-1 bg-map-surface" aria-label="Map workspace">
+    <section className="relative isolate min-h-96 flex-1 bg-map-surface" aria-label={label}>
       <div className="absolute inset-0">
-        <div ref={container} className="h-full w-full" data-ready={Boolean(map)} data-testid="map" />
+        <div ref={container} className="h-full w-full" data-ready={Boolean(map)} data-testid={testId} />
       </div>
+      {label !== "Map workspace" && (
+        <span className="absolute top-3 left-3 z-1 rounded-md border border-line bg-surface px-3 py-2 text-xs">
+          {label}
+        </span>
+      )}
       {mapError ? (
         <p role="alert" className="relative mx-4 my-4 rounded-md bg-surface p-3 text-sm">
           Map rendering requires WebGL. Enable hardware acceleration and reload the workspace.

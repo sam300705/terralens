@@ -1,13 +1,48 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import type { Map } from "maplibre-gl";
 import { MotionConfig } from "motion/react";
 import { OfflineScenePanel } from "@/features/workspace/OfflineScenePanel";
+import { SceneHistory, type HistoryEntry } from "@/features/workspace/SceneHistory";
 import { WorkspaceMap } from "@/features/workspace/WorkspaceMap";
-import type { ImageryScene } from "@/geo/providers";
+import { useLinkedMaps } from "@/features/workspace/useLinkedMaps";
+import type { Bounds, ImageryScene } from "@/geo/providers";
 import "./styles.css";
 
+const HISTORY_LIMIT = 8;
+
 function App() {
-  const [scene, setScene] = useState<ImageryScene | null>(null);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [activeId, setActiveId] = useState<number | null>(null);
+  const [referenceId, setReferenceId] = useState<number | null>(null);
+  const [primaryMap, setPrimaryMap] = useState<Map | null>(null);
+  const [referenceMap, setReferenceMap] = useState<Map | null>(null);
+  const active = history.find((entry) => entry.id === activeId) ?? null;
+  const reference = history.find((entry) => entry.id === referenceId) ?? null;
+  const compare = Boolean(active && reference);
+  const sharedExtent = useMemo<Bounds | null>(() => {
+    if (!active || !reference) return null;
+    const a = active.bounds;
+    const b = reference.bounds;
+    return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+  }, [active, reference]);
+  const hasSharedCoverage = !active || !reference || (
+    Math.max(active.bounds[0], reference.bounds[0]) < Math.min(active.bounds[2], reference.bounds[2])
+    && Math.max(active.bounds[1], reference.bounds[1]) < Math.min(active.bounds[3], reference.bounds[3])
+  );
+
+  useLinkedMaps(primaryMap, referenceMap, sharedExtent);
+
+  function importScene(scene: ImageryScene | null) {
+    setReferenceId(null);
+    if (!scene) {
+      setActiveId(null);
+      return;
+    }
+    const id = (history[0]?.id ?? 0) + 1;
+    setHistory([{ ...scene, id }, ...history].slice(0, HISTORY_LIMIT));
+    setActiveId(id);
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -17,8 +52,34 @@ function App() {
           <span className="text-xs text-muted">Observation workspace</span>
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
-          <WorkspaceMap scene={scene} />
-          <OfflineScenePanel hasScene={Boolean(scene)} onSceneChange={setScene} />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex min-w-0 flex-1 flex-col gap-px bg-line lg:flex-row">
+              <WorkspaceMap
+                scene={active} label={compare ? "Active map" : undefined}
+                fitScene={!compare} onMapChange={setPrimaryMap}
+              />
+              {compare && (
+                <WorkspaceMap scene={reference} label="Reference map" testId="reference-map"
+                  fitScene={false} onMapChange={setReferenceMap} />
+              )}
+            </div>
+            {compare && (
+              <p role="status" className="border-t border-line px-4 py-2 text-xs text-muted">
+                {hasSharedCoverage ? "Map views are synchronized." : "The scene footprints do not overlap."}
+              </p>
+            )}
+          </div>
+          <OfflineScenePanel hasScene={Boolean(active)} onSceneChange={importScene}>
+            <SceneHistory
+              entries={history.toSorted((a, b) => Date.parse(b.acquiredAt) - Date.parse(a.acquiredAt))}
+              active={activeId} reference={referenceId}
+              onSelect={(id) => {
+                setActiveId(id);
+                if (id === referenceId) setReferenceId(null);
+              }}
+              onCompare={setReferenceId}
+            />
+          </OfflineScenePanel>
         </div>
       </main>
     </MotionConfig>

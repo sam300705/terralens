@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { offlineImagery } from "@/geo/offline";
 import type { ImageryScene } from "@/geo/providers";
@@ -10,11 +10,12 @@ type ImportStatus =
 type Props = {
   hasScene: boolean;
   onSceneChange: (scene: ImageryScene | null) => void;
+  children?: ReactNode;
 };
 
 const fileInputClasses = "mt-1 block w-full min-h-11 rounded-md border border-input px-2 py-2 text-sm file:me-2 file:font-medium";
 
-export function OfflineScenePanel({ hasScene, onSceneChange }: Props) {
+export function OfflineScenePanel({ hasScene, onSceneChange, children }: Props) {
   const [status, setStatus] = useState<ImportStatus>({ state: "idle" });
   const loading = status.state === "loading";
 
@@ -38,7 +39,7 @@ export function OfflineScenePanel({ hasScene, onSceneChange }: Props) {
   }
 
   return (
-    <aside aria-labelledby="offline-title" className="border-t border-line bg-surface p-5 md:w-80 md:border-t-0 md:border-l">
+    <aside aria-labelledby="offline-title" className="shrink-0 border-t border-line bg-surface p-5 md:w-80 md:border-t-0 md:border-l">
       <h2 id="offline-title" className="flex items-center gap-2 font-medium">
         <img src="/icons8/image-file.svg" width="20" height="20" alt="" />
         Offline imagery
@@ -73,6 +74,7 @@ export function OfflineScenePanel({ hasScene, onSceneChange }: Props) {
         <p role="status" className="text-muted">{status.state === "success" ? status.message : ""}</p>
         <p role="alert" className="text-error-text">{status.state === "error" ? status.message : ""}</p>
       </div>
+      {children}
     </aside>
   );
 }

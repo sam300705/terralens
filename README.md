@@ -4,7 +4,7 @@ TerraLens is an Earth observation and geospatial intelligence portfolio project.
 
 ## Foundation in progress
 
-The current phase establishes the map workspace, provider boundaries and provisional design tokens. The comparison, history, SAR and flood-review phases have explicit acceptance criteria.
+The current build includes the map workspace, provider boundaries, provisional design tokens, and an offline comparison workflow. Live catalog search, SAR-specific interpretation and flood review have separate acceptance criteria.
 
 - [Architecture and delivery phases](docs/architecture.md)
 - [UX structure and Figma design foundation](docs/ux-and-design.md)
@@ -39,7 +39,7 @@ Run the local app and select a genuine, north-up satellite export in PNG, JPEG o
 | `source` | Sensor or collection and scene identifier |
 | `attribution` | Provider credit for the export |
 
-The image and manifest stay in browser memory. The app displays the supplied provenance. Verify the provenance when preparing the demonstration. Choose **Clear scene** to unload the raster and its provenance. Keep the production build and approved exports on the demo machine to run without internet access.
+The image and manifest stay in browser memory. The app displays the supplied provenance. Verify the provenance when preparing the demonstration. Choose **Clear scene** to remove the active raster from the map. The eight most recently imported scenes remain available in session history, ordered by acquisition date. Select **Compare with** to open linked maps and inspect their provenance independently. Reload the page to release the session history. Keep the production build and approved exports on the demo machine to run without internet access.
 
 ## Architecture
 
