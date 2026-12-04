@@ -8,6 +8,17 @@ This would be a separate case from the 2012 Tezpur NASA optical comparison. The 
 - [Sentinel Asia site policy](https://sentinel-asia.org/sitepolicy/SitePolicy.html). The public portfolio should link to agency products unless the precise product's reuse conditions are confirmed.
 - [Copernicus Sentinel Hub authentication](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html). Live render credentials are server-only and are not required for the historical NASA case.
 
+## Catalog-confirmed candidate pair: Silchar
+
+The [Alaska Satellite Facility search API](https://docs.asf.alaska.edu/api/basics/) confirmed that both products intersect the sample point 92.79° E, 24.83° N. Both are Sentinel-1A IW, high-resolution GRD, ascending relative orbit 41, frame 75, with VV+VH polarization. This is a point check, not a guarantee about full AOI overlap or post-processing alignment.
+
+| Candidate | Acquisition (UTC) | ASF scene name |
+| --- | --- | --- |
+| Earlier reference (not asserted to be dry) | 2022-06-04 11:56:44 | `S1A_IW_GRDH_1SDV_20220604T115644_20220604T115709_043513_053205_F404` |
+| Event scene | 2022-06-16 11:56:45 | `S1A_IW_GRDH_1SDV_20220616T115645_20220616T115710_043688_05373A_DFAB` |
+
+Use the same georeferenced AOI, selected polarization, preprocessing and display scale for both dates. Inspect the published Sentinel Asia map as independent context; the shared date does not establish that it used the identical granule. The ASF catalog search works without login, but the raw archives need a secure Earthdata login. No raw products were downloaded or rendered during discovery.
+
 ## Acceptance criteria before publishing another comparison
 
 1. Lock one locality and a documented window. Confirm coverage, native projection, acquisition time, sensor, and provider credit.
