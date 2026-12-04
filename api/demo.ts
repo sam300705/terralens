@@ -1,4 +1,4 @@
-import { assamCase } from "../src/features/demo/assamCase";
+import { assamCase } from "../src/features/demo/assamCase.js";
 
 export default {
   async fetch(request: Request): Promise<Response> {

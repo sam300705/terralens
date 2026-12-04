@@ -1,4 +1,4 @@
-import type { Bounds } from "../src/geo/providers";
+import type { Bounds } from "../src/geo/providers.js";
 
 export type SentinelRequest = { bbox: Bounds; from: string; to: string };
 export interface SatelliteRenderProvider {

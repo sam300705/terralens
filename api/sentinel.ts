@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
-import { sentinelHub } from "../server/sentinel";
-import { isBounds } from "../src/geo/providers";
+import { sentinelHub } from "../server/sentinel.js";
+import { isBounds } from "../src/geo/providers.js";
 
 function authorized(header: string | null, token: string) {
   const actual = Buffer.from(header ?? "");
