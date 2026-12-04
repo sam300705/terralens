@@ -11,7 +11,7 @@ const fields = [
 
 const checklist = [
   { label: "Catalog pairing", detail: "Two acquisitions match on orbit, frame, direction and polarization.", ready: true },
-  { label: "Processing and alignment", detail: "Render both dates with the same area, polarization and display scale.", ready: false },
+  { label: "Processing and alignment", detail: "Both crops use the same grid, VV polarization and −25 to 0 dB range.", ready: true },
   { label: "Flood interpretation", detail: "Check against a documented agency product. Do not estimate extent from metadata.", ready: false },
 ] as const;
 
@@ -33,7 +33,7 @@ export function SilcharDemo() {
         <p className="mt-3 max-w-[68ch] text-sm leading-6 text-muted sm:text-base">
           {silcharCase.location}. Review the source and compatibility of two radar acquisitions before interpreting flood evidence.
         </p>
-        <p className="mt-5 inline-block rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-primary">Catalog records verified · Imagery not rendered</p>
+        <p className="mt-5 inline-block rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-primary">Matched acquisitions · Radar comparison</p>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(290px,1fr)]">
           <section aria-labelledby="evidence-pair" className="min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-6">
@@ -52,6 +52,20 @@ export function SilcharDemo() {
                 </li>
               ))}
             </ol>
+            <section aria-labelledby="radar-views" className="mt-6">
+              <h3 id="radar-views" className="text-sm font-semibold">VV backscatter comparison</h3>
+              <p className="mt-1 text-xs text-muted">Same area and contrast on both dates · −25 to 0 dB</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {silcharCase.scenes.map((scene) => (
+                  <figure key={scene.id} className="min-w-0">
+                    <img className="h-auto w-full rounded-lg border border-line bg-map-surface" src={scene.image}
+                      width={silcharCase.render.width} height={silcharCase.render.height}
+                      alt={`${scene.role}: terrain-corrected VV radar backscatter near Silchar on ${scene.date}.`} />
+                    <figcaption className="mt-2 text-xs font-medium text-muted">{scene.date} · {scene.role}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
             <h3 className="mt-6 text-sm font-semibold">Shared acquisition settings</h3>
             <dl className="mt-2 grid grid-cols-2 gap-3 border-y border-line py-4 sm:grid-cols-3">
               {fields.map(([name, value]) => (
@@ -80,7 +94,9 @@ export function SilcharDemo() {
               <a className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href={silcharCase.sources.event}>Open Sentinel Asia’s event sources</a>
               <a className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href={silcharCase.sources.method}>Read the processing plan</a>
             </div>
-            <p className="mt-3 text-xs leading-5 text-muted">{silcharCase.attribution}</p>
+            <p className="mt-3 text-xs leading-5 text-muted">
+              {silcharCase.attribution} Imagery: <a className="text-primary underline" href={silcharCase.render.sourceUrl}>Microsoft Planetary Computer Sentinel-1 RTC</a>, <a className="text-primary underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, reprojected, and displayed in grayscale by TerraLens.
+            </p>
           </aside>
         </div>
       </div>

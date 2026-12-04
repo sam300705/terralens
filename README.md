@@ -10,7 +10,7 @@ The packaged case works without a live imagery account. `GET /api/demo` exposes 
 
 ## Explore the Silchar radar evidence
 
-[Open the Silchar evidence case](https://terralens-sigma.vercel.app/?demo=silchar) to review two catalog-confirmed Sentinel-1A acquisitions from June 2022. This is a separate event from the 2012 optical case. It shows matching orbit and sensor metadata and the remaining processing checks, not a rendered radar comparison or flood measurements. The metadata is also available at `GET /api/demo?case=silchar`. See the [radar evidence notes](docs/radar-evidence.md) for sources and acceptance criteria.
+[Open the Silchar evidence case](https://terralens-sigma.vercel.app/?demo=silchar) to review two catalog-confirmed Sentinel-1A acquisitions from June 2022. This is a separate event from the 2012 optical case. It shows matching acquisition settings and two terrain-corrected VV radar images on a common display scale. No flood area is estimated. The metadata is also available at `GET /api/demo?case=silchar`. See the [radar evidence notes](docs/radar-evidence.md) for sources and acceptance criteria.
 
 ## Foundation in progress
 

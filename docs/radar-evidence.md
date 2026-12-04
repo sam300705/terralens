@@ -43,3 +43,12 @@ python3 scripts/prepare_radar_pair.py \
 ```
 
 The sample bounds above define a proposed inspection window, not a polygon of inundated land. The tool uses the same EPSG:3857 grid and display range (default −25 to 0 dB) for both images, leaves invalid cells transparent, and refuses a pair with no shared valid coverage. Each PNG and its same-named JSON manifest can be loaded in the existing offline map workspace. Keep the processing record with the exported assets. The exporter has a synthetic regression test: `python3 scripts/test_prepare_radar_pair.py`. This is a preparation tool, not a flood classifier.
+
+## Rendered portfolio comparison
+
+The two matching Sentinel-1A scenes were found in the [Microsoft Planetary Computer Sentinel-1 RTC collection](https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc), reported as [CC BY 4.0 by the collection publisher](https://github.com/microsoft/PlanetaryComputer/releases). The ASF catalog IDs above provide acquisition metadata; the rendered assets are from the corresponding terrain-corrected RTC items (event item `S1A_IW_GRDH_1SDV_20220616T115645_20220616T115710_043688_05373A_rtc`; reference item `S1A_IW_GRDH_1SDV_20220604T115644_20220604T115709_043513_053205_rtc`).
+
+- Polarization: VV, using linear backscatter power.
+- Crop: 92.74° E–92.85° E and 24.78° N–24.89° N. Shared EPSG:3857 grid, 465 by 512 pixels, with −25 to 0 dB applied to both frames.
+- Processing: the terrain-corrected source assets were cropped, reprojected, displayed as grayscale and encoded as WebP. Both rendered crops have valid data across the sampled grid. No flood extent, exposure or accuracy figure is inferred from the comparison.
+- Credit: contains modified Copernicus Sentinel data (2022). Sentinel-1 RTC via Microsoft Planetary Computer, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Display changes by TerraLens.
