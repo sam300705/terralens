@@ -1,5 +1,25 @@
 import { silcharCase } from "./silcharCase";
 
+import { ReviewExport } from "./ReviewExport";
+import type { ReviewEvidence } from "./reviewReport";
+
+const evidence: ReviewEvidence = {
+  id: silcharCase.id,
+  title: silcharCase.title,
+  location: silcharCase.location,
+  scenes: silcharCase.scenes.map(scene => ({ role: scene.role, acquired: scene.acquiredAt, source: `Sentinel-1A VV · ${scene.rtcId}` })),
+  sources: [
+    { label: "Alaska Satellite Facility catalog", url: silcharCase.sources.catalog },
+    { label: silcharCase.render.provider, url: silcharCase.render.sourceUrl },
+    { label: "Sentinel Asia event sources", url: silcharCase.sources.event },
+    { label: "TerraLens processing notes", url: silcharCase.sources.method },
+  ],
+  limitations: [
+    silcharCase.limits,
+    "Same EPSG:3857 grid; −25 to 0 dB display range. This case does not measure flood extent.",
+  ],
+};
+
 const fields = [
   ["Sensor", silcharCase.acquisition.platform],
   ["Orbit and frame", `Track ${silcharCase.acquisition.relativeOrbit} · Frame ${silcharCase.acquisition.frame}`],
@@ -89,7 +109,8 @@ export function SilcharDemo() {
                 </li>
               ))}
             </ol>
-            <div className="mt-2 grid">
+            <ReviewExport evidence={evidence} />
+            <div className="mt-4 grid">
               <a className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href={silcharCase.sources.catalog}>View both records in the ASF catalog</a>
               <a className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href={silcharCase.sources.event}>Open Sentinel Asia’s event sources</a>
               <a className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href={silcharCase.sources.method}>Read the processing plan</a>

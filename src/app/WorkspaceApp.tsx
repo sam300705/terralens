@@ -48,7 +48,10 @@ export default function WorkspaceApp() {
         <header className="flex flex-wrap items-baseline gap-3 border-b border-line px-5 py-3.5">
           <h1 className="text-lg font-semibold tracking-tight">TerraLens</h1>
           <span className="text-xs text-muted">Observation workspace</span>
-          <a href="/?demo=assam" className="ml-auto rounded-lg border border-line px-3 py-2 text-sm font-medium text-primary hover:bg-surface">Open Assam demo</a>
+          <nav aria-label="Evidence demos" className="ml-auto flex flex-wrap items-center gap-2">
+            <a href="/?demo=assam" className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium text-primary hover:bg-surface">Open Assam demo</a>
+            <a href="/?demo=silchar" className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium text-primary hover:bg-surface">Open Silchar demo</a>
+          </nav>
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
           <div className="flex min-w-0 flex-1 flex-col">

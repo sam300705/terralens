@@ -6,9 +6,10 @@ TerraLens is an independent Earth observation portfolio project. It explores how
 
 1. **[Compare optical imagery in Assam (2012)](https://terralens-sigma.vercel.app/?demo=assam).** Switch from side-by-side to the swipe slider and use the arrow keys to move the divider. The dates, sensors and source stay visible while you compare.
 2. **[Review radar evidence from Silchar (2022)](https://terralens-sigma.vercel.app/?demo=silchar).** Compare two Sentinel-1A VV observations over the same area at the same display scale. Expand a catalog ID to inspect the acquisition, then check which review steps are still pending.
-3. **[Inspect the design](https://www.figma.com/design/FA8MUVCtcrjQwOiK0oWLJm?node-id=1-71).** The Figma case study shows desktop and mobile decisions. The live demos above work without sign-in or Figma access.
+3. **Export an evidence review.** Open the review panel in either case, choose a review status, and optionally add notes. Download a plain-text record with the scene dates, sources and limitations. The report is created in the browser, with no upload.
+4. **[Inspect the design](https://www.figma.com/design/FA8MUVCtcrjQwOiK0oWLJm?node-id=1-71).** The Figma case study shows desktop and mobile decisions. The live demos above work without sign-in or Figma access.
 
-**Design question:** How do we keep two scenes easy to compare without making uncertainty easy to miss? Both cases keep acquisition details beside the images and separate visual observations from claims that need independent evidence. TerraLens does not report a flood-area estimate. The browser and API suite passed 11 tests for the release; participant usability testing has not yet been conducted.
+**Design question:** How do we keep two scenes easy to compare without making uncertainty easy to miss? Both cases keep acquisition details beside the images and separate visual observations from claims that need independent evidence. TerraLens does not report a flood-area estimate. The browser and API suite includes keyboard comparison, source metadata, offline import, and review download checks. Participant usability testing has not yet been conducted.
 
 ## Open the Assam comparison
 

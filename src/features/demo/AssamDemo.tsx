@@ -1,6 +1,18 @@
 import { useState } from "react";
 import { assamCase } from "./assamCase";
 
+import { ReviewExport } from "./ReviewExport";
+import type { ReviewEvidence } from "./reviewReport";
+
+const evidence: ReviewEvidence = {
+  id: assamCase.id,
+  title: assamCase.title,
+  location: assamCase.location,
+  scenes: assamCase.scenes.map(scene => ({ role: scene.role, acquired: scene.dateISO, source: `${scene.sensor} · NASA Earth Observatory` })),
+  sources: [{ label: "NASA Earth Observatory", url: assamCase.sourceUrl }],
+  limitations: [assamCase.limitation, "Cloud or missing coverage is unknown. This case does not measure flood extent."],
+};
+
 const [reference, event] = assamCase.scenes;
 
 export function AssamDemo() {
@@ -81,6 +93,7 @@ export function AssamDemo() {
                 <li>Use an independently validated layer before reporting affected area.</li>
               </ol>
             </details>
+            <ReviewExport evidence={evidence} />
             <p className="mt-6 text-xs leading-5 text-muted">{assamCase.attribution}</p>
             <a href={assamCase.sourceUrl} className="mt-3 inline-block text-sm font-medium text-primary underline underline-offset-4">NASA imagery and source notes</a>
           </aside>
