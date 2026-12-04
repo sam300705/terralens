@@ -25,3 +25,21 @@ Use the same georeferenced AOI, selected polarization, preprocessing and display
 2. For a paired radar comparison, choose compatible observations: same footprint and matching orbit geometry and polarization where possible. Otherwise present dated evidence cards, not a visual difference that implies comparability.
 3. Keep provider-derived flood extent separate from TerraLens observations. Do not convert a reference map, transparent pixels, or unreviewed imagery into area estimates.
 4. State the source and known limitations beside each view. Explicitly label water, unknown or unobserved areas, and the dates to which any published extent applies.
+
+## Prepare the radar pair for TerraLens
+
+Use two **calibrated, single-band floating-point linear power** rasters with the same polarization and compatible terrain correction and backscatter convention. Do not pass a raw GRD archive, an already log-scaled raster, or an 8-bit browse preview. Confirm the coverage and redistribution terms before obtaining assets.
+
+With Python 3, NumPy and the GDAL Python bindings in the same environment, run:
+
+```sh
+python3 scripts/prepare_radar_pair.py \
+  --before reference-vv-power.tif --before-id '<verified reference product ID>' \
+  --before-at 2022-06-04T11:56:44Z \
+  --after event-vv-power.tif --after-id '<verified event product ID>' \
+  --after-at 2022-06-16T11:56:45Z \
+  --bounds 92.74 24.78 92.85 24.89 --polarization VV \
+  --credit '<verified provider credit>' --out silchar-radar-export
+```
+
+The sample bounds above define a proposed inspection window, not a polygon of inundated land. The tool uses the same EPSG:3857 grid and display range (default −25 to 0 dB) for both images, leaves invalid cells transparent, and refuses a pair with no shared valid coverage. Each PNG and its same-named JSON manifest can be loaded in the existing offline map workspace. Keep the processing record with the exported assets. The exporter has a synthetic regression test: `python3 scripts/test_prepare_radar_pair.py`. This is a preparation tool, not a flood classifier.
