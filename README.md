@@ -2,6 +2,12 @@
 
 TerraLens is an Earth observation and geospatial intelligence portfolio project. The current workspace is an engineering scaffold for UX research and Figma prototyping. It opens on a coordinate grid and displays a satellite scene when an export is loaded.
 
+## Open the Assam comparison
+
+[Open the no-login Assam demo](https://terralens-sigma.vercel.app/?demo=assam). Compare two [NASA Earth Observatory false-color MODIS scenes](https://science.nasa.gov/earth/earth-observatory/flooding-in-northeastern-india-78425/), dated 18 June and 2 July 2012, side by side or with a keyboard-operable divider. The review checklist explains which observations need independent verification.
+
+The packaged case works without a live imagery account. `GET /api/demo` exposes the same read-only provenance metadata on Vercel. NASA’s published JPEGs are display images, not verified EPSG:3857 map inputs. The demo does not calculate flood extent. Imagery credit: NASA Earth Observatory, using data from the LANCE MODIS Rapid Response Team at NASA GSFC.
+
 ## Foundation in progress
 
 The current build includes the map workspace, provider boundaries, provisional design tokens, and an offline comparison workflow. Live catalog search, SAR-specific interpretation and flood review have separate acceptance criteria.
@@ -54,7 +60,7 @@ The Vercel project configuration uses the Vite preset. For the protected server 
 
 The endpoint accepts `POST /api/sentinel` with an Authorization bearer token and JSON keys `bbox`, `from` and `to`. It returns the Process API PNG for the requested interval. A Process API render can composite observations from that interval. Establish acquisition provenance from catalog or export metadata before presenting an image as an individual scene.
 
-Vite serves the frontend for local work. Run the Function in a Vercel-compatible server environment for live integration. The Cloud proxy currently blocks Sentinel Hub and its identity service. Browser tests use a clearly labeled synthetic fixture solely to verify the raster import and rendering path. The app ships without a demo scene or analytical results.
+Vite serves the frontend for local work. Run the Function in a Vercel-compatible server environment for live integration. The Cloud proxy currently blocks Sentinel Hub and its identity service. Browser tests use a clearly labeled synthetic fixture solely to verify the raster import and rendering path. The map workspace ships without georeferenced demo inputs or analytical results; the separate Assam view provides a bundled visual comparison.
 
 ## Figma handoff
 
