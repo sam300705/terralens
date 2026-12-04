@@ -1,6 +1,15 @@
 import { timingSafeEqual } from "node:crypto";
-import { sentinelHub } from "../server/sentinel.js";
+import { sentinelHub, type SatelliteRenderProvider } from "../server/sentinel.js";
 import { isBounds } from "../src/geo/providers.js";
+
+let warmProvider: { clientId: string; clientSecret: string; provider: SatelliteRenderProvider } | undefined;
+
+function providerFor(clientId: string, clientSecret: string) {
+  if (warmProvider?.clientId === clientId && warmProvider.clientSecret === clientSecret) return warmProvider.provider;
+  const provider = sentinelHub(clientId, clientSecret);
+  warmProvider = { clientId, clientSecret, provider };
+  return provider;
+}
 
 function authorized(header: string | null, token: string) {
   const actual = Buffer.from(header ?? "");
@@ -32,7 +41,7 @@ export default {
       return Response.json({ error: "Provide valid bounds and a UTC interval of up to 31 days." }, { status: 400 });
     }
     try {
-      const image = await sentinelHub(SENTINEL_CLIENT_ID, SENTINEL_CLIENT_SECRET).render({
+      const image = await providerFor(SENTINEL_CLIENT_ID, SENTINEL_CLIENT_SECRET).render({
         bbox, from: new Date(first).toISOString(), to: new Date(last).toISOString(),
       });
       return new Response(image, {
