@@ -8,6 +8,10 @@ TerraLens is an Earth observation and geospatial intelligence portfolio project.
 
 The packaged case works without a live imagery account. `GET /api/demo` exposes the same read-only provenance metadata on Vercel. NASA’s published JPEGs are display images, not verified EPSG:3857 map inputs. The demo does not calculate flood extent. Imagery credit: NASA Earth Observatory, using data from the LANCE MODIS Rapid Response Team at NASA GSFC.
 
+## Explore the Silchar radar evidence
+
+[Open the Silchar evidence case](https://terralens-sigma.vercel.app/?demo=silchar) to review two catalog-confirmed Sentinel-1A acquisitions from June 2022. This is a separate event from the 2012 optical case. It shows matching orbit and sensor metadata and the remaining processing checks, not a rendered radar comparison or flood measurements. The metadata is also available at `GET /api/demo?case=silchar`. See the [radar evidence notes](docs/radar-evidence.md) for sources and acceptance criteria.
+
 ## Foundation in progress
 
 The current build includes the map workspace, provider boundaries, provisional design tokens, and an offline comparison workflow. Live catalog search, SAR-specific interpretation and flood review have separate acceptance criteria.

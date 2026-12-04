@@ -14,7 +14,10 @@ export function AssamDemo() {
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-9">
           <p className="font-semibold tracking-tight">TerraLens <span className="ml-2 text-sm font-normal text-muted">/ Evidence workspace</span></p>
-          <a className="rounded-lg border border-line px-4 py-2.5 text-sm font-medium hover:bg-surface" href="/">Open map workspace</a>
+          <nav aria-label="Evidence cases" className="flex flex-wrap items-center gap-2">
+            <a className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-primary hover:bg-surface" href="/?demo=silchar">Explore Silchar radar</a>
+            <a className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-surface" href="/">Open map workspace</a>
+          </nav>
         </div>
       </header>
       <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-9 sm:py-12">
