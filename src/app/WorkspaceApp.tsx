@@ -49,6 +49,7 @@ export default function WorkspaceApp() {
           <h1 className="text-lg font-semibold tracking-tight">TerraLens</h1>
           <span className="text-xs text-muted">Observation workspace</span>
           <nav aria-label="Evidence demos" className="ml-auto flex flex-wrap items-center gap-2">
+            <a href="/?view=nasa" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground">Explore NASA imagery</a>
             <a href="/?demo=assam" className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium text-primary hover:bg-surface">Open Assam demo</a>
             <a href="/?demo=silchar" className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium text-primary hover:bg-surface">Open Silchar demo</a>
           </nav>

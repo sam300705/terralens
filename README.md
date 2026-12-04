@@ -11,6 +11,12 @@ TerraLens is an independent Earth observation portfolio project. It explores how
 
 **Design question:** How do we keep two scenes easy to compare without making uncertainty easy to miss? Both cases keep acquisition details beside the images and separate visual observations from claims that need independent evidence. TerraLens does not report a flood-area estimate. The browser and API suite includes keyboard comparison, source metadata, offline import, and review download checks. Participant usability testing has not yet been conducted.
 
+## Explore imagery directly from NASA
+
+[Open the NASA imagery explorer](https://terralens-sigma.vercel.app/?view=nasa). Choose Tezpur or Silchar, one sensor, and two UTC dates. The comparison uses equal extents on the (Web Mercator) imagery grid. Copy the page URL to share the dates and location. When both images load, you can export a local evidence review. This does not calculate flood extent.
+
+The no-key `GET /api/nasa?region=tezpur&sensor=terra&date=2012-07-02` endpoint requests dated NASA [GIBS](https://www.earthdata.nasa.gov/data/projects/gibs) true-color visualizations. The endpoint accepts two fixed regions and two fixed sensors (Terra MODIS and NOAA-20 VIIRS), validates dates, limits the output to a 600 × 496 PNG and sets a request timeout. It does not proxy arbitrary URLs. Latest availability depends on the chosen sensor and NASA’s processing; cloud and coverage gaps remain possible.
+
 ## Open the Assam comparison
 
 [Open the no-login Assam demo](https://terralens-sigma.vercel.app/?demo=assam). Compare two [NASA Earth Observatory false-color MODIS scenes](https://science.nasa.gov/earth/earth-observatory/flooding-in-northeastern-india-78425/), dated 18 June and 2 July 2012, side by side or with a keyboard-operable divider. The review checklist explains which observations need independent verification.
